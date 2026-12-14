@@ -72,7 +72,9 @@ body.light{display:flex;flex-direction:column;min-height:100vh;min-height:100svh
 body.light>main{width:100%;margin:0 auto}
 body.light>.horizon{flex:1 0 auto}
 </style><meta name="robots" content="noindex">
-<style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="assets/js/portrait.js"></script></head>
+<style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="assets/js/portrait.js"></script><link rel="stylesheet" href="assets/css/transition.css">
+<script defer src="assets/js/transition.js?v=5" data-error-return></script>
+</head>
 <body class="light">
 <script>
 let leaf,ready,shadow;
@@ -294,6 +296,7 @@ main a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
 <script>
 const player=document.createElement('video');
 player.muted=true;player.playsInline=true;
+document.querySelector('main').rmIntro=player;
 const still=document.querySelector('.art .cutout');
 let clip=still;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches && player.canPlayType('video/mp4')){

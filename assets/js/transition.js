@@ -20,26 +20,27 @@
  const routes=['index.html','portfolio/index.html','contact/index.html','store/index.html'].map(s=>new URL(s,root).href);
  const clips=['Home-Portfolio','Portfolio-Contact','Contact-Store'];
  const direct=dest=>index===0 && (dest===2||dest===3) || index===1 && dest===3;
- const index=routes.indexOf(document.querySelector('#rm-links [aria-current]')?.href);
+ const errorPage=document.currentScript.hasAttribute('data-error-return');
+ const index=errorPage?4:routes.indexOf(document.querySelector('#rm-links [aria-current]')?.href);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const portrait=document.querySelector('.portrait,.person,.reader');
+ let portrait=document.querySelector(errorPage?'main .cutout':'.portrait,.person,.reader');
  if(index<0||!portrait)return;
- const title=document.querySelector('.caption,.headline,.visual h1,.hero .container');
+ const title=document.querySelector(errorPage?'main .code':'.caption,.headline,.visual h1,.hero .container');
  const mix=(a,b,t)=>a+(b-a)*t;
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  function bounds(){
    const r=portrait.getBoundingClientRect();
-   const h=Math.min(r.height,r.width*portrait.naturalHeight/portrait.naturalWidth);
+   const h=errorPage?r.height:Math.min(r.height,r.width*portrait.naturalHeight/portrait.naturalWidth);
    return [r.left+r.width/2,r.top+(r.height-h)/2,h];
  }
- const sign=document.querySelector('.signature,.sign');
+ const sign=document.querySelector(errorPage?'main .sign':'.signature,.sign');
  function logo(){
   const r=sign.getBoundingClientRect();
-  return [r.left+r.width/2,r.top+r.height/2,sign.offsetWidth];
+  return [r.left+r.width/2,r.top+r.height/2,sign.offsetWidth*(errorPage?sign.parentElement.getBoundingClientRect().width/sign.parentElement.offsetWidth:1)];
  }
  const asset=s=>new URL('assets/'+s,root).href;
  const origin=location.protocol==='file:'?'*':location.origin;
- if(parent===window&&!portrait.complete&&!window.rmSpa){
+ if(!errorPage&&parent===window&&!portrait.complete&&!window.rmSpa){
    const unhide=()=>{sign.style.visibility=''};
    sign.style.visibility='hidden';
    portrait.decode().then(unhide,unhide);
@@ -158,7 +159,7 @@
   prepared=null;
   v.playsInline=true;
   const render=window.rmPortrait(v,track.lastChild);
-  v.muted=true;v.defaultPlaybackRate=v.playbackRate=direct(destination)?(destination===3?1.32:1.21):reverse?1:[1.22,1.18,1.32][index];
+  v.muted=true;v.defaultPlaybackRate=v.playbackRate=errorPage?1.32:direct(destination)?(destination===3?1.32:1.21):reverse?1:[1.22,1.18,1.32][index];
   const from=bounds(),book=!reverse&&index===2;
   const stamp=sign.cloneNode();
   stamp.className='rm-stamp';
@@ -237,7 +238,7 @@
    const end=index===0?[to[0],to[1],to[2]*1890/1920]:index===1?[to[0],to[1]+to[2]*.005,to[2]*1.01]:to;
    // Coordinates in the monochrome half of each return clip.
    const home=[649,150,840.83],portfolio=[414,84,759.5],contact=[394.4,103,751.3],store=[356,76,681.64];
-   const anchors={2:[home,contact],3:[home,store],13:[portfolio,store],10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
+   const anchors={40:[[356,87,638],home],2:[home,contact],3:[home,store],13:[portfolio,store],10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
      30:[store,home],31:[store,[414,82,583.09]],32:[store,[394,103,751.3]]};
    function draw(){
     render();
@@ -288,11 +289,33 @@
   const link=e.target.closest('a[href]');
   if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||link.target||link.hasAttribute('download'))return;
   const dest=routes.indexOf(link.href);
-  if(dest<0||dest===index||(dest>index+1&&!direct(dest))){cancel?.();return}
+  if((errorPage&&dest!==0)||dest<0||dest===index||(dest>index+1&&!direct(dest))){cancel?.();return}
   // The home CTA can be below the fold. Animate from the current portrait position.
   const homeCTA=index===0 && link.matches('a.rm-link');
-  if(reduced.matches||navigator.connection?.saveData||(!homeCTA && scrollY>60)||!document.createElement('video').canPlayType('video/mp4'))return;
-  e.preventDefault();if(!cancel){destination=dest;url=routes[dest];start()}
+  if(reduced.matches||navigator.connection?.saveData||(!homeCTA && !errorPage && scrollY>60)||!document.createElement('video').canPlayType('video/mp4'))return;
+  e.preventDefault();
+  if(cancel)return;
+  destination=dest;url=routes[dest];
+  if(!errorPage)return start();
+  // The intro replaces its poster with a canvas. Take measurements only
+  // after the final pose is in the page, including on an early tap.
+  const intro=document.querySelector('main').rmIntro;
+  const deadline=performance.now()+2400;
+  let raf;
+  function stopWaiting(){cancelAnimationFrame(raf);cancel=null}
+  cancel=stopWaiting;
+  function depart(){
+   if(cancel!==stopWaiting)return;
+   portrait=document.querySelector('main .cutout');
+   if(intro && !intro.ended && !intro.error && intro.hasAttribute('src') && performance.now()<deadline){
+    intro.playbackRate=2;
+    raf=requestAnimationFrame(depart);return;
+   }
+   cancel=null;
+   if(!portrait || !portrait.getBoundingClientRect().height || reduced.matches)return location.assign(url);
+   start();
+  }
+  depart();
  },{signal:events.signal});
 })();
 

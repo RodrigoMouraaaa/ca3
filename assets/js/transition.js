@@ -53,7 +53,10 @@
     requestAnimationFrame(()=>requestAnimationFrame(()=>parent.postMessage('painted',origin)));
     if(title){title.style.transition='opacity 120ms ease 95ms';title.style.opacity=1}
    });
-   Promise.all([document.fonts.ready,portrait.decode()]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   Promise.all([document.fonts.ready,portrait.decode().catch(async()=>{
+     await new Promise(resolve=>setTimeout(resolve,30));
+     await portrait.decode();
+   })]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
     parent.postMessage({page:index,rect:bounds(),logo:logo()},origin);
    })));
    return;
@@ -128,11 +131,15 @@
    return true;
  }
  const url=routes[index+1];
- if(!reduced.matches&&!navigator.connection?.saveData){
-   const hint=document.createElement('link');
-   hint.rel='prefetch';hint.href=asset('video/'+clips[index]+'.mp4');
-   document.head.append(hint);
+ function prepareClip(){
+   const video=document.createElement('video');
+   video.playsInline=true;
+   video.defaultMuted=video.muted=true;
+   video.preload='auto';
+   video.src=asset('video/'+clips[index]+'.mp4');
+   return video;
  }
+ let prepared=!reduced.matches&&!navigator.connection?.saveData?prepareClip():null;
  function start(){
   const target=document.createElement('iframe'),stage=document.createElement('div'),skip=document.createElement('button');
   stage.className='rm-stage';target.className='rm-target';
@@ -140,7 +147,8 @@
   target.tabIndex=-1;target.name='rm-arrival';target.title='Page preview';
   skip.className='rm-skip-clip';skip.textContent='Skip animation';
   stage.innerHTML='<div class="rm-track"><img alt=""><canvas></canvas></div>';
-  const track=stage.firstChild,back=track.firstChild,v=document.createElement('video');
+  const track=stage.firstChild,back=track.firstChild,v=prepared&&!prepared.error?prepared:prepareClip();
+  prepared=null;
   v.playsInline=true;
   const render=window.rmPortrait(v,track.lastChild);
   v.muted=true;v.defaultPlaybackRate=v.playbackRate=[1.22,1.18,1.32][index];
@@ -192,7 +200,7 @@
     const rect=e.data.rect;
     if(Array.isArray(rect)&&rect.length===3&&rect.every(Number.isFinite)&&rect[2]>0)ready([rect,e.data.logo]);
   }
-  cancel=clean;timer=setTimeout(finish,1450);
+  cancel=clean;timer=setTimeout(finish,6500);
   addEventListener('message',receive);addEventListener('keydown',key,true);addEventListener('resize',resized);
   reduced.addEventListener('change',finish);
   skip.onclick=finish;
@@ -201,15 +209,20 @@
   target.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none;z-index:2147483640;background:#101010;opacity:0';
   document.documentElement.append(target);
   document.body.append(stage,skip);
-  const loaded=new Promise(resolve=>{v.onloadeddata=resolve;v.onerror=finish});
-  v.poster=asset('video/'+clips[index]+'.webp');v.src=asset('video/'+clips[index]+'.mp4');v.preload='auto';
+  // Start playback inside the tap event even if the destination is still loading.
+  v.onerror=finish;
+  let waiting=true;
+  const loaded=v.play().then(()=>{
+    if(waiting && !arrived){v.pause();v.currentTime=0}
+  });
+  loaded.catch(finish);
   const retire=new Promise(resolve=>{
     if(!book||!title)return resolve();
     title.style.transition='opacity 135ms ease-out';
     title.style.opacity='0';
     setTimeout(resolve,154);
   });
-  Promise.all([layout,loaded,back.decode(),stamp.decode(),retire]).then(([[to,newLogo]])=>{
+  Promise.all([layout,back.decode(),stamp.decode(),retire]).then(parts=>{waiting=false;return loaded.then(()=>parts)}).then(([[to,newLogo]])=>{
    if(cancel!==clean||arrived)return;
    const [x,y,h]=from;
    const start=index===0?[x,y-h*665/1185,h*1890/1185]:book?[x+h*.008,y-h*.007,h*.626]:[x,y,h*1890/1920];

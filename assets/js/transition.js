@@ -19,6 +19,7 @@
  const root=new URL('../../',document.currentScript.src);
  const routes=['index.html','portfolio/index.html','contact/index.html','store/index.html'].map(s=>new URL(s,root).href);
  const clips=['Home-Portfolio','Portfolio-Contact','Contact-Store'];
+ const direct=dest=>index===0 && (dest===2||dest===3);
  const index=routes.indexOf(document.querySelector('#rm-links [aria-current]')?.href);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const portrait=document.querySelector('.portrait,.person,.reader');
@@ -44,6 +45,11 @@
    portrait.decode().then(unhide,unhide);
  }
  if(parent!==window && window.name==='rm-arrival'){
+   // The transition already reveals Home. The imported body keeps these
+   // inline overrides so appear cannot restart after the iframe is removed.
+   if(index===0){
+     for(const el of [portrait,sign,title])if(el)el.style.animation='none';
+   }
    portrait.style.opacity=0;sign.style.visibility="hidden";
    if(title)title.style.opacity=0;
    window.addEventListener('message',e=>{
@@ -135,23 +141,24 @@
    video.playsInline=true;
    video.defaultMuted=video.muted=true;
    video.preload='auto';
-   video.src=asset('video/'+ (dest<index?'r'+index+dest:clips[index]) +'.mp4');
+   video.src=asset('video/'+ (direct(dest)?'h0'+dest:dest<index?'r'+index+dest:clips[index]) +'.mp4');
    return video;
  }
  let prepared=index<3&&!reduced.matches&&!navigator.connection?.saveData?prepareClip():null;
  function start(){
   const reverse=destination<index;
+  const standalone=reverse||direct(destination);
   const target=document.createElement('iframe'),stage=document.createElement('div'),skip=document.createElement('button');
   stage.className='rm-stage';target.className='rm-target';
   stage.setAttribute('aria-hidden','true');target.setAttribute('aria-hidden','true');
   target.tabIndex=-1;target.name='rm-arrival';target.title='Page preview';
   skip.className='rm-skip-clip';skip.textContent='Skip animation';
   stage.innerHTML='<div class="rm-track"><img alt=""><canvas></canvas></div>';
-  const track=stage.firstChild,back=track.firstChild,v=!reverse&&prepared&&!prepared.error?prepared:prepareClip(destination);
+  const track=stage.firstChild,back=track.firstChild,v=!standalone&&prepared&&!prepared.error?prepared:prepareClip(destination);
   prepared=null;
   v.playsInline=true;
   const render=window.rmPortrait(v,track.lastChild);
-  v.muted=true;v.defaultPlaybackRate=v.playbackRate=reverse?1:[1.22,1.18,1.32][index];
+  v.muted=true;v.defaultPlaybackRate=v.playbackRate=direct(destination)?(destination===3?1.32:1.21):reverse?1:[1.22,1.18,1.32][index];
   const from=bounds(),book=!reverse&&index===2;
   const stamp=sign.cloneNode();
   stamp.className='rm-stamp';
@@ -159,7 +166,7 @@
   const oldLogo=logo(),main=document.querySelector('main');
   
   
-  if(reverse)back.style.display="none";
+  if(standalone)back.style.display="none";
   else if(book){track.classList.add('book');back.className='legs';back.src=portrait.src}
   else back.src=asset('video/crate.webp');
   let painted=false,frame,timer,endTimer,arrived=false;
@@ -223,20 +230,20 @@
     title.style.opacity='0';
     setTimeout(resolve,154);
   });
-  Promise.all([layout,reverse?null:back.decode(),stamp.decode(),retire]).then(parts=>{waiting=false;return loaded.then(()=>parts)}).then(([[to,newLogo]])=>{
+  Promise.all([layout,standalone?null:back.decode(),stamp.decode(),retire]).then(parts=>{waiting=false;return loaded.then(()=>parts)}).then(([[to,newLogo]])=>{
    if(cancel!==clean||arrived)return;
    const [x,y,h]=from;
    const start=index===0?[x,y-h*665/1185,h*1890/1185]:book?[x+h*.008,y-h*.007,h*.626]:[x,y,h*1890/1920];
    const end=index===0?[to[0],to[1],to[2]*1890/1920]:index===1?[to[0],to[1]+to[2]*.005,to[2]*1.01]:to;
    // Coordinates in the monochrome half of each return clip.
    const home=[649,150,840.83],portfolio=[414,84,759.5],contact=[394.4,103,751.3],store=[356,76,681.64];
-   const anchors={10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
+   const anchors={2:[home,contact],3:[home,store],10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
      30:[store,home],31:[store,[414,82,583.09]],32:[store,[394,103,751.3]]};
    function draw(){
     render();
     const t=v.ended?1:Math.min(1,v.currentTime/v.duration);
     const k=ease((t-.015)/.95);
-    if(reverse){
+    if(standalone){
      const [a,b]=anchors[index*10+destination];
      const scale=mix(from[2]/a[2],to[2]/b[2],k);
      const offset=i=>mix(from[i],to[i],k)-scale*mix(a[i],b[i],k);
@@ -281,10 +288,11 @@
   const link=e.target.closest('a[href]');
   if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||link.target||link.hasAttribute('download'))return;
   const dest=routes.indexOf(link.href);
-  if(dest<0||dest===index||dest>index+1){cancel?.();return}
+  if(dest<0||dest===index||(dest>index+1&&!direct(dest))){cancel?.();return}
   // The home CTA can be below the fold. Animate from the current portrait position.
   const homeCTA=index===0 && link.matches('a.rm-link');
   if(reduced.matches||navigator.connection?.saveData||(!homeCTA && scrollY>60)||!document.createElement('video').canPlayType('video/mp4'))return;
   e.preventDefault();if(!cancel){destination=dest;url=routes[dest];start()}
  },{signal:events.signal});
 })();
+

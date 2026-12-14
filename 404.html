@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Rodrigo Moura | Student ID 81200 -->
+  <base href="/ca3/">
+  <script>if(location.protocol==="file:")document.querySelector("base").remove()</script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Rodrigo</title>
+  <meta name="description" content="The page you are looking for could not be found.">
+
+  
+<link rel="icon" sizes="32x32" href="assets/brand/favicon-32.png">
+    <link rel="icon" sizes="16x16" href="assets/brand/favicon-16.png">
+    <link rel="icon" sizes="any" href="assets/brand/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/favicon-180.png">
+    <link rel="stylesheet" href="assets/css/identity.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
+    <script defer src="assets/js/navigation.js"></script>
+<link rel="stylesheet" href="assets/css/footer.css"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font:400 16px/1.5 var(--body)}
+main{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center;margin:auto;max-width:1550px;padding:22px var(--gutter) 0}
+.art{position:relative;container-type:inline-size;height:min(54vw,830px);background:radial-gradient(ellipse,#383838,transparent 71%)}
+.rm{font:900 46cqw/1 var(--display);letter-spacing:-.13em;padding-right:.13em;text-align:center;color:#ffffff12}
+.sign,.cutout{position:absolute;left:50%;transform:translateX(-50%)}
+.sign{width:93%;top:12%;transform:translateX(-50%) rotate(-4deg)}
+.cutout{bottom:0;height:95%;mask-image:linear-gradient(black 89%,transparent)}
+.code{position:absolute;bottom:13%;font:900 21cqw/1 var(--display);letter-spacing:-.055em;text-shadow:0 3px 20px #000}
+.code span{display:block;width:fit-content;background:var(--lime);padding:0 .25em;font:700 4.1cqw/1.35 var(--body);letter-spacing:0;text-transform:uppercase;color:#111;text-shadow:none;margin:0 0 .32em .18em}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+h1{font-size:clamp(44px,6.45vw,100px);line-height:.99;letter-spacing:-.055em;margin:0}
+section p{max-width:23em;font-size:clamp(18px,1.8vw,28px);line-height:1.42;margin:1.1em 0 1.65em;color:#ddd;text-wrap:balance}
+.back{display:inline-flex;align-items:center;gap:16px;border:2px solid var(--lime);color:white;border-radius:60px;font-size:clamp(17px,1.5vw,24px);font-weight:bold;text-decoration:none;padding:.55em 1.1em}
+.back svg{color:var(--lime)}.back:hover,.back:hover svg{background:var(--lime);color:#101010}
+.back:focus-visible{outline:2px solid white;outline-offset:6px}
+@media(min-width:1101px){main+.horizon{height:12vw}}
+@media(max-width:760px){main{display:block;padding:4px 6% 0}.art{height:min(91vw,440px);max-width:440px;margin:auto}section{text-align:center;margin-top:8px}h1{font-size:clamp(30px,8.7vw,48px)}h1 br{display:none}h1 br+span{display:inline}section p{font-size:16px;margin:14px auto 20px}.back{font-size:16px}.back svg{width:25px}}
+</style><style>
+@media(min-width:761px){
+main{grid-template-columns:56% 37.5%;gap:6.5%}
+.art{z-index:1;transform:scale(1.075);transform-origin:center 25%;width:92.99%;justify-self:center}
+section p{max-width:100%}
+}
+@media(min-width:761px) and (max-width:950px){section p{font-size:clamp(16px,1.9vw,18px)}}
+@media(max-width:760px){.art{height:min(97vw,465px);max-width:460px}.code{font-size:22cqw}.sign{width:97%}}
+</style><style>
+@media(prefers-reduced-motion:no-preference){
+ main{animation:arrival .38s ease-out both}
+ @keyframes arrival{from{opacity:0}to{opacity:1}}
+}
+.art{isolation:isolate}
+.art .cutout{z-index:1}
+.art .code{z-index:2}
+.art .sign{z-index:0}
+</style><style>
+.turning main{animation:none}
+.turning .art .cutout{opacity:0}
+#leaf{position:fixed;inset:0;pointer-events:none;--sheet:68vw;z-index:99999;overflow:hidden}
+@media(max-width:850px){#leaf{--sheet:110vw}}#leaf .previous{background:#101010;width:100%;height:100%;border:0}
+</style><script>
+let turn=false;
+try{
+ const stamp=Number(sessionStorage.getItem('ca3-turn'));
+ sessionStorage.removeItem('ca3-turn');
+ turn=Date.now()-stamp<2200&&Date.now()>=stamp&&(!document.referrer||/\/store\/(index.html)?$/.test(new URL(document.referrer).pathname))&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+}catch{}
+if(turn)document.documentElement.classList.add('turning');
+</script><style>
+body.light{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body.light>main{width:100%;margin:0 auto}
+body.light>.horizon{flex:1 0 auto}
+</style><meta name="robots" content="noindex">
+<style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="assets/js/portrait.js"></script></head>
+<body class="light">
+<script>
+let leaf,ready,shadow;
+if(turn){
+ leaf=document.createElement('div');leaf.id='leaf';leaf.inert=true;
+ const frame=document.createElement('div');frame.className='previous';
+ shadow=frame.attachShadow({mode:'closed'});
+ shadow.innerHTML=`<style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}.rm-head,.rm-foot,.rm-skip{background:#101010;color:#fff;font:400 16px/1.5 var(--body);text-align:left}
+.rm-head,.rm-foot{padding:0;border:0;margin:0}
+.rm-nav,.rm-base{box-sizing:border-box;width:min(100%,1600px);padding:16px var(--gutter);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rm-nav{position:static;background:none;border:0;backdrop-filter:none}
+.rm-nav a,.rm-toggle,.rm-secondary a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}
+.rm-home img{display:block;width:46px;height:auto}
+#rm-links{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,54px)}
+#rm-links a[aria-current]{text-decoration:underline 2px var(--lime);text-underline-offset:8px}
+.rm-nav a:hover,.rm-toggle:hover,.rm-secondary a:hover{color:var(--lime)}
+.rm-skip{position:fixed;left:1rem;top:0;transform:translateY(-120%);z-index:100;padding:12px}
+.rm-skip:focus{top:12px;transform:none}
+:is(.rm-head,.rm-foot) :focus-visible,.rm-skip:focus{outline:3px solid var(--lime);outline-offset:3px}
+.rm-foot{border-top:1px solid #343434}
+.rm-base{font-size:13px;color:#c5c5c5;padding-block:28px;gap:14px 28px}
+.rm-base strong{font-size:16px;color:white}
+.rm-secondary{display:flex;align-items:center;gap:0 10px;flex-wrap:wrap;color:#949494}
+.rm-toggle{display:none}
+@media(max-width:640px){
+ .rm-nav{padding-block:10px;gap:6px}
+ .rm-home img{width:38px}
+ .rm-toggle:not([hidden]){display:inline-flex;gap:10px;padding:0 16px;border:1px solid #666;background:transparent;border-radius:32px;font:inherit;cursor:pointer}
+ .rm-toggle:after{content:"";width:14px;height:5px;border-block:2px solid var(--lime)}
+ .rm-toggle[aria-expanded=true]:after{height:0;border-bottom:0}
+ #rm-links{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 16px;padding-bottom:10px}
+ .rm-toggle:not([hidden])[aria-expanded=false]+#rm-links{display:none}
+ .rm-base{display:grid;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){
+ .rm-secondary{font-size:0;gap:0;display:grid;grid-template-columns:1fr 1fr}
+ .rm-secondary a{font-size:14px}
+}
+@media(min-width:641px){.rm-secondary{gap:0 20px}}
+*{box-sizing:border-box}
+body{margin:0;color:white;background:#101010;font:400 16px/1.5 var(--body)}
+main{display:grid;grid-template-columns:48% 48%;gap:4%;align-items:center;margin:auto;max-width:1550px;padding:24px var(--gutter) 0}
+main :is(h1,h2,p){margin:0}
+.hero{container-type:inline-size}
+.art{position:relative;height:100cqw;overflow:hidden;background:radial-gradient(ellipse,#383838,transparent 71%)}
+.art div{font:900 46cqw/1 var(--display);letter-spacing:-.13em;padding-right:.13em;color:#ffffff12;text-align:center}
+.art img{position:absolute;left:50%;transform:translateX(-50%)}
+.signature{width:93%;top:12%;rotate:-4deg;transform-origin:left}
+.reader{height:110%;top:0;mask-image:linear-gradient(black 66%,transparent 91%)}
+.hero .container{position:relative;margin-top:-22cqw;text-shadow:0 2px 20px black}
+.eyebrow{text-transform:uppercase;font-size:4.6cqw}
+.eyebrow b{color:#111;background:var(--lime);padding:0 .22em;text-shadow:none}
+h1{font:900 20cqw/1.1 var(--display);letter-spacing:-.06em;text-transform:uppercase}
+.hero .lead{max-width:530px;font-size:clamp(15px,1.22vw,19px);margin-top:20px;color:var(--lime);text-wrap:pretty}
+.store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 7%}
+.book-card{display:flex;flex-direction:column;border-top:1px solid #444;padding-top:18px}
+.book-card>a{display:block;width:fit-content;margin:auto}
+.book-card img{height:clamp(150px,14vw,228px);max-width:100%;display:block;object-fit:contain;box-shadow:0 10px 24px #0009}
+.card-body{margin-top:18px;flex:1;display:flex;flex-direction:column}
+.card-body h2{font-size:clamp(15px,1.24vw,20px);line-height:1.32}
+.card-body p{margin:6px 0 14px;color:#bbb;font-size:14px}
+.button{color:var(--lime);font-weight:bold;font-size:15px;text-decoration:none;margin-top:auto;width:fit-content}
+.button:hover{text-decoration:underline}
+main a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.book-card img{transition:transform .25s}.book-card:hover img{transform:scale(1.045)}}
+@media(max-width:850px){main{display:block}.hero{max-width:460px;margin:0 auto 34px}.store-grid{column-gap:5%}.book-card img{height:clamp(136px,39vw,220px)}.card-body p{font-size:13px}}
+.button svg{vertical-align:middle;margin-left:6px}
+
+
+.signature{top:23%;width:96%}
+.art div{padding-top:14cqw}
+.reader{height:115%;top:-2%}
+.hero .container{margin-top:-18cqw}
+.hero .lead{font-size:clamp(17px,1.58vw,25px);letter-spacing:-.03em;line-height:1.42;max-width:95%;text-wrap:balance}
+.store-grid{display:block;counter-reset:book;border-bottom:1px solid #444}
+.book-card{display:grid;grid-template-columns:6% 23% 1fr;gap:4%;padding:clamp(14px,1.3vw,21px) 0;align-items:center;counter-increment:book}
+.book-card:before{content:counter(book,decimal-leading-zero);color:var(--lime);font-size:14px;align-self:start;padding-top:3px}
+.book-card>a{margin:0 auto}
+.book-card img{height:clamp(115px,10.6vw,164px);box-shadow:none}
+.card-body{margin:0}
+.card-body h2{font-size:clamp(18px,1.68vw,27px);font-weight:400;letter-spacing:-.035em;line-height:1.2;text-wrap:pretty}
+.card-body p{margin:6px 0 16px}
+.button{display:flex;align-items:center;gap:10px;font-weight:700;color:white;width:fit-content}
+.button svg{box-sizing:border-box;color:var(--lime);height:26px;width:26px;border:1.5px solid;border-radius:50%;padding:4px;margin:0}
+.button:hover{color:var(--lime);text-decoration:none}
+@media(min-width:851px){main+.horizon{height:13vw}}
+@media(max-width:850px){.hero .lead{max-width:100%}.book-card{grid-template-columns:26% 1fr;gap:6%}.book-card:before{display:none}.book-card img{height:auto;max-height:150px}.card-body h2{font-size:clamp(17px,4.7vw,22px)}.card-body p{margin:6px 0 10px}.button{font-size:14px}}
+
+
+.art{height:113cqw}
+.reader{height:100%;top:0;mask-image:none}
+.hero .container{margin-top:-29cqw}
+.hero .lead{margin-top:8cqw;max-width:100%;font-size:clamp(16px,1.48vw,22px);line-height:1.55}
+.art div{padding-top:23cqw}.signature{top:calc(22% + 9cqw)}
+@media(min-width:851px){main{padding-top:0}main+.horizon{height:13vw}}
+@media(max-width:850px){.hero .lead{margin-top:8cqw}}
+</style><header class="rm-head">
+  <nav class="rm-nav" aria-label="Main navigation">
+    <a class="rm-home" href="index.html" aria-label="Rodrigo Moura home"><img src="assets/img/rodrigo-moura.svg" width="218" height="46" alt=""></a>
+    <button class="rm-toggle" type="button" aria-controls="rm-links" aria-expanded="false" >Menu</button>
+    <div id="rm-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio/index.html">Portfolio</a>
+      <a href="contact/index.html">Contact</a>
+      <a href="store/index.html" aria-current="page">Store</a>
+    </div>
+  </nav>
+</header>
+  <main id="content" tabindex="-1">
+   <header class="hero"><div class="art"><div aria-hidden="true">RM</div><img class="signature" src="assets/brand/moura.svg" alt=""><img class="reader" src="assets/img/store-reader.webp" alt="Rodrigo Moura reading a book"></div>
+    <div class="container">
+     <p class="eyebrow">
+      Online <b>book store</b>
+     </p>
+     <h1>
+      Store
+     </h1>
+     <p class="lead">
+      A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.
+     </p>
+    </div>
+   </header>
+   <section class="section" aria-label="Books">
+    <div class="container">
+     <div class="store-grid">
+      <article class="book-card">
+       <a aria-label="View The Principles of Beautiful Web Design on Amazon" href="https://www.amazon.ie/dp/1925836363" rel="noopener noreferrer" target="_blank">
+        <img alt="The Principles of Beautiful Web Design book cover" src="store/assets/img/beautiful-web-design.png"/>
+       </a>
+       <div class="card-body">
+        <h2>
+         The Principles of Beautiful Web Design – 4th Edition
+        </h2>
+        <p>
+         Jason Beaird &amp; Alex Walker
+        </p>
+        <a class="button" href="https://www.amazon.ie/dp/1925836363" rel="noopener noreferrer" target="_blank">
+         Buy now <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+       </div>
+      </article>
+      <article class="book-card">
+       <a aria-label="View Responsive Web Design on Amazon" href="https://www.amazon.ie/dp/1849693188" rel="noopener noreferrer" target="_blank">
+        <img alt="Responsive Web Design with HTML5 and CSS3 book cover" src="store/assets/img/responsive-web-design-frain.jpg"/>
+       </a>
+       <div class="card-body">
+        <h2>
+         Responsive Web Design
+        </h2>
+        <p>
+         Ben Frain
+        </p>
+        <a class="button" href="https://www.amazon.ie/dp/1849693188" rel="noopener noreferrer" target="_blank">
+         Buy now <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+       </div>
+      </article>
+      <article class="book-card">
+       <a aria-label="View The Complete Website Planning Guide on Amazon" href="https://www.amazon.ie/dp/0648053709" rel="noopener noreferrer" target="_blank">
+        <img alt="The Complete Website Planning Guide book cover" src="store/assets/img/complete-website-planning.png"/>
+       </a>
+       <div class="card-body">
+        <h2>
+         The Complete Website Planning Guide
+        </h2>
+        <p>
+         Darryl King
+        </p>
+        <a class="button" href="https://www.amazon.ie/dp/0648053709" rel="noopener noreferrer" target="_blank">
+         Buy now <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+       </div>
+      </article>
+      <article class="book-card">
+       <a aria-label="View Making Your Website Work on Amazon" href="https://www.amazon.ie/dp/1706664680" rel="noopener noreferrer" target="_blank">
+        <img alt="Making Your Website Work book cover" src="store/assets/img/making-your-website-work.png"/>
+       </a>
+       <div class="card-body">
+        <h2>
+         Making Your Website Work
+        </h2>
+        <p>
+         Gill Andrews
+        </p>
+        <a class="button" href="https://www.amazon.ie/dp/1706664680" rel="noopener noreferrer" target="_blank">
+         Buy now <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+  </main>`;
+ leaf.append(frame);document.body.append(leaf);
+ ready=Promise.race([Promise.all([...shadow.querySelectorAll('img')].map(img=>img.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,500))]);
+}
+</script>
+<a class="rm-skip" href="404.html#content">Skip to content</a>
+<header class="rm-head">
+  <nav class="rm-nav" aria-label="Main navigation">
+    <a class="rm-home" href="index.html" aria-label="Rodrigo Moura home"><img src="assets/img/rodrigo-moura.svg" width="218" height="46" alt=""></a>
+    <button class="rm-toggle" type="button" aria-controls="rm-links" aria-expanded="false" hidden>Menu</button>
+    <div id="rm-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio/index.html">Portfolio</a>
+      <a href="contact/index.html">Contact</a>
+      <a href="store/index.html">Store</a>
+    </div>
+  </nav>
+</header>
+<main id="content" tabindex="-1">
+<div class="art" aria-hidden="true"><div class="rm">RM</div><img class="sign" alt="" src="assets/brand/moura.svg">
+<img class="cutout" alt="" src="assets/video/404.webp">
+<div class="code"><span>Wrong turn</span>404</div></div>
+<section><h1><span class="sr">404: </span>Page not <br>found</h1>
+<p>This page may have moved or the link may be incorrect.</p>
+<a class="back" href="index.html"><svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 12l9 9M3 12h27"/></svg>Back to Home</a></section></main>
+<script>
+const player=document.createElement('video');
+player.muted=true;player.playsInline=true;
+const still=document.querySelector('.art .cutout');
+let clip=still;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && player.canPlayType('video/mp4')){
+const surface=document.createElement('canvas');
+ surface.className='cutout';
+ const render=window.rmPortrait(player,surface);
+ function showFrame(){
+   render();
+   if(clip===still && player.readyState>=2){surface.style.cssText=still.style.cssText;still.replaceWith(surface);clip=surface}
+ }
+ player.preload='auto';
+player.poster=turn?'assets/video/Store-404.webp':'assets/video/404.webp';
+player.src=turn?'assets/video/Store-404.mp4':'assets/video/404.mp4';
+player.muted=true;
+const play=()=>player.play().then(function paintDirect(){
+    showFrame();
+    if(!player.ended)requestAnimationFrame(paintDirect);
+ }).catch(()=>{player.removeAttribute('src');player.load()});
+if(turn){
+ const loaded=new Promise(resolve=>{
+   player.addEventListener('loadeddata',()=>resolve(true),{once:true});
+   player.addEventListener('error',()=>resolve(false),{once:true});
+   setTimeout(()=>resolve(false),1600);
+ });
+ const title=shadow.querySelector('.hero .container');
+ const retire=ready.then(()=>new Promise(r=>{
+  title.style.transition='opacity 140ms ease-out';title.style.opacity=0;setTimeout(r,150)
+ }));
+ const panel=document.querySelector('main section');
+ panel.style.opacity=0;
+ Promise.all([retire,loaded]).then(([,ok])=>{
+  const reader=shadow.querySelector('.reader');
+  const box=reader.getBoundingClientRect();
+  const art=document.querySelector('.art');
+  const end=art.getBoundingClientRect();
+  const old=shadow.querySelector('.signature'),sign=art.querySelector('.sign');
+  const logo1=old.getBoundingClientRect(),logo2=sign.getBoundingClientRect();
+  const stamp=sign.cloneNode();stamp.removeAttribute('class');
+  const mask=document.createElement('div');
+  mask.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100001';
+  stamp.style.cssText='position:absolute;transform:translate(-50%,-50%) rotate(-4deg)';
+  const code=art.querySelector('.code');
+  let raf=0,finished=false;
+  const done=()=>{
+    if(finished)return;
+    finished=true;
+    cancelAnimationFrame(raf);
+    leaf.remove();sign.style.visibility='';panel.style.opacity='';code.style.transition='opacity 145ms';code.style.opacity='1';
+    if(art.moveBefore&&clip.isConnected)art.moveBefore(clip,code);else art.insertBefore(clip,code);clip.removeAttribute('style');clip.style.opacity=1;mask.remove();
+  };
+  if(!ok||box.height<1){player.removeAttribute('src');player.load();done();return}
+  clip.style.cssText='position:absolute;transform:none;bottom:auto;max-width:none;opacity:1;mask-image:none';
+  const ease=t=>t*t*(3-2*t);
+  function paint(){if(finished)return;showFrame();
+    const t=Math.min(1,player.currentTime/player.duration)||0;
+    const k=ease(Math.min(1,t/.94)),mix=(a,b)=>a+(b-a)*k;
+    const h=mix(box.height*1448/1548,end.height*.95);
+    const x=mix(box.left+box.width/2,end.left+end.width/2);
+    clip.style.height=h+'px';clip.style.width=h*1200/1448+'px';
+    clip.style.left=(x-h*600/1448)+'px';
+    clip.style.top=mix(box.top+box.height*24/1548,end.top+end.height*.05)+'px';
+    clip.style.maskImage='linear-gradient(black '+mix(100,89)+'%,transparent 100%)';
+    stamp.style.left=mix(logo1.left+logo1.width/2,logo2.left+logo2.width/2)+'px';
+    stamp.style.top=mix(logo1.top+logo1.height/2,logo2.top+logo2.height/2)+'px';
+    stamp.style.width=mix(old.offsetWidth,sign.offsetWidth*end.width/art.offsetWidth)+'px';
+    leaf.style.opacity=1-ease(Math.min(1,t/.45));
+    code.style.opacity=0;
+    panel.style.opacity=ease(Math.max(0,Math.min(1,(t-.45)/.24)));
+    if(!player.ended&&mask.isConnected)raf=requestAnimationFrame(paint);
+  }
+  player.onended=()=>{showFrame();done()};
+  player.play().then(()=>{
+    reader.style.visibility=old.style.visibility=sign.style.visibility='hidden';
+    mask.append(stamp);document.body.append(mask);showFrame();mask.append(clip);paint();
+  }).catch(done);
+ });
+}else setTimeout(play,430);
+ }else if(turn){leaf.remove();clip.style.opacity=1}
+</script>
+<div class="horizon"  aria-hidden="true"></div>
+<footer class="rm-foot"><div class="drift cloud-loop" aria-hidden="true"><div class="cloud-track"></div></div>
+  <div class="rm-base">
+    <div><strong>Rodrigo</strong><br>Computing student · Front-end development</div>
+    <div class="rm-secondary">
+      <a href="index.html">Home</a>
+      <a href="portfolio/index.html">Portfolio</a>
+      <a href="contact/index.html">Contact</a>
+      <a href="privacy.html">Legal &amp; Privacy</a>
+      <a href="https://github.com/RodrigoMouraaaa">GitHub</a>
+    </div>
+    <div>Copyright © 2026 Rodrigo. All rights reserved.</div>
+  </div>
+</footer>
+
+
+</body>
+</html>

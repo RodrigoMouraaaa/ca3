@@ -1,0 +1,20 @@
+.rm-stage,.rm-target{position:fixed;inset:0;width:100%;height:100%;z-index:2147483640;border:0;pointer-events:none;opacity:0}
+.rm-stage{z-index:2147483641;overflow:hidden}
+.rm-stage .rm-track{position:absolute;top:0;left:0;transform-origin:0 0;width:1000px;height:1750px}
+.rm-stage .rm-track>*{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.rm-stage .rm-track.book{height:1500px}
+.rm-stage .rm-track.book .legs{top:1%;left:-19%;width:135%;height:160%;mask-image:linear-gradient(transparent 46%,black 55%,black 88%,transparent)}
+.rm-stage .rm-track.book canvas{mask-image:linear-gradient(black 80%,transparent 100%)}
+.rm-skip-clip{position:fixed;right:var(--gutter);bottom:20px;z-index:2147483643;padding:8px 18px;font:400 14px var(--body);color:white;background:#101010;border:1px solid #777;border-radius:30px;cursor:pointer}
+.rm-skip-clip:is(:hover,:focus-visible){border-color:var(--lime);color:var(--lime)}
+.rm-stage .rm-stamp{position:absolute;top:0;left:0;transform-origin:center;max-width:none}
+/* C3 */
+.rm-stage{isolation:isolate}
+.rm-stage .rm-stamp{z-index:0;pointer-events:none}
+.rm-stage .rm-track{z-index:1}
+.rm-stage .rm-track canvas{z-index:2}
+
+@media(max-width:640px){
+ .rm-head{position:relative;z-index:10}
+ .rm-toggle:not([hidden])[aria-expanded=true]+#rm-links{position:absolute;top:100%;left:0;padding:4px var(--gutter) 12px;background:#101010;z-index:12}
+}

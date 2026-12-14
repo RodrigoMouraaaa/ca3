@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /ca3/
+Sitemap: https://rodrigomouraaaa.github.io/ca3/sitemap.xml

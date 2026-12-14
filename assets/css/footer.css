@@ -1,0 +1,55 @@
+
+.light .rm-foot,.light .rm-base{background:transparent}
+.light .rm-foot{position:relative;isolation:isolate}
+.horizon{background:none}
+.rm-foot .drift{position:absolute;inset:auto 0 0;width:100%;height:auto;aspect-ratio:1320/253;min-height:calc(100% + 10vw);background-size:cover;background-position:center bottom;filter:none;mask-image:none;translate:none;z-index:-1;pointer-events:none}
+@media(max-width:1100px){.rm-foot .drift{min-height:calc(100% + 18vw);background-position:22% bottom}}
+@media(max-width:700px){.rm-foot .drift{height:calc(100% + 24vw);background-position:20% bottom}}
+@media(min-width:1101px){.rm-foot .drift{min-height:calc(100% + 8.5vw)}.light .rm-base{transform:translateY(25px)}}
+@media(max-width:700px){.rm-foot .drift{top:-24vw;height:auto;min-height:0;aspect-ratio:auto;background-size:auto 38vw;background-position:center top;background-color:#dedede}.rm-foot .drift:after{content:"";position:absolute;inset:33vw 0 0;background:linear-gradient(transparent,#dedede 5vw,#eee 100%)}}
+.light .rm-base{text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 11px #fff}
+
+.light .rm-foot{border:none;padding-block:12px 36px}
+.light .rm-foot :is(a,strong,.rm-base){color:#161616}
+.light .rm-foot a:hover{background:#c6ff00}
+.light .rm-foot a:focus-visible{outline:2px solid #111}
+.rm-foot .drift{background-image:url(../img/footer-clouds.jpg);background-repeat:no-repeat;transform:none}
+.horizon{height:19vw;background:#101010;position:relative}
+.horizon:after{display:none}
+@media(max-width:700px){.horizon{height:31vw}}
+
+/* The cloud photograph repeats horizontally after 847 of its 1320 pixels. */
+@supports (width:round(nearest,1cqw,1px)) {
+@media (prefers-reduced-motion:no-preference) {
+ .rm-foot .drift.cloud-loop{overflow:hidden;background-image:none;container-type:size}
+ .cloud-loop .cloud-track{
+   --period:round(nearest,max(64.16666667cqw,334.7826087cqh),1px);
+   position:absolute;inset:0 auto auto 0;height:100%;width:var(--period);
+   animation:rm-cloud-drift 105s linear infinite;
+ }
+ .cloud-loop .cloud-track,.cloud-loop .cloud-track::before,.cloud-loop .cloud-track::after{
+   background:url(../img/footer-clouds.jpg) left top / 155.84415584% 100% no-repeat;
+ }
+ .cloud-loop .cloud-track::before,.cloud-loop .cloud-track::after{
+   content:"";position:absolute;inset:0 auto 0 100%;width:100%;
+ }
+ .cloud-loop .cloud-track::after{left:200%}
+ @media(min-width:701px) and (max-width:1100px){
+  .cloud-loop .cloud-track{left:calc((100cqw - var(--period) * 1.5584415584) * .22)}
+ }
+ @media(min-width:1101px){
+  .cloud-loop .cloud-track{left:calc((100cqw - var(--period) * 1.5584415584) * .5)}
+ }
+ @media(max-width:700px){
+  .cloud-loop .cloud-track{--period:round(nearest,127.2173913vw,1px);height:38vw;left:calc((100cqw - var(--period) * 1.5584415584) * .5)}
+ }
+ @keyframes rm-cloud-drift{to{transform:translateX(-100%)}}
+}
+}
+
+@media(max-width:350px){
+ .rm-nav .rm-home{min-width:0;max-width:calc(100% - 114px)}
+ .rm-nav .rm-home img{max-width:100%}
+ .rm-nav .rm-toggle:not([hidden]){padding-inline:10px}
+ .rm-base{overflow-wrap:anywhere}
+}

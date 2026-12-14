@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font:400 1rem/1.65 var(--body)}
+.policy{width:min(92%,960px);margin:auto;padding:clamp(28px,5vw,70px) 0 0;overflow-wrap:anywhere}
+.policy h1{font:900 clamp(1.7rem,5.6vw,4.75rem)/1.15 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:36px 0 16px}
+.policy h1 span,.policy a{color:var(--lime)}
+.policy h2{font-size:clamp(1.35rem,3vw,2rem);font-weight:400;letter-spacing:-.04em;margin:36px 0 12px;line-height:1.25}
+.policy p{color:#d7d7d7;margin:0 0 14px;max-width:76ch}
+.policy a{text-underline-offset:4px}
+.policy :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.policy nav{display:flex;justify-content:space-between;font-size:14px}
+.policy #cookie-notice{margin:36px 0;border-block:1px solid #444;padding:25px 0}
+.policy #cookie-notice h2{margin-top:0}
+.policy button{font:inherit;font-size:14px;cursor:pointer;background:transparent;color:white;border:1px solid #888;border-radius:28px;padding:10px 16px;margin:6px 6px 6px 0}
+.policy button:hover{background:var(--lime);color:#101010}
+#cookie-notice label{display:block;cursor:pointer;padding:7px 0}
+#cookie-notice input{width:18px;height:18px;vertical-align:middle;margin:0 8px 0 0;accent-color:#537000}
+#cookie-notice [role=status]{color:var(--lime);margin:10px 0 0}
+.horizon{height:max(180px,19vw)}

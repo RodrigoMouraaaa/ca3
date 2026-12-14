@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="../assets/css/identity.css">
     <link rel="stylesheet" href="../assets/css/navigation.css">
     <script defer src="../assets/js/navigation.js"></script>
-<link rel="stylesheet" href="../assets/css/projects.css"><link rel="stylesheet" href="../assets/css/contact.css"><link rel="stylesheet" href="../assets/css/footer.css"><link rel="stylesheet" href="../assets/css/transition.css"><script defer src="../assets/js/transition.js?v=3"></script><style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="../assets/js/portrait.js"></script></head>
+<link rel="stylesheet" href="../assets/css/projects.css"><link rel="stylesheet" href="../assets/css/contact.css"><link rel="stylesheet" href="../assets/css/footer.css"><link rel="stylesheet" href="../assets/css/transition.css"><script defer src="../assets/js/transition.js?v=4"></script><style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="../assets/js/portrait.js"></script></head>
 
 <body class="light">
 <a class="rm-skip" href="#content">Skip to content</a>
@@ -60,7 +60,7 @@
         </div>
         <div class="panel">
             <h2>Send a message</h2>
-            <form id="email-form" method="dialog">
+            <form id="email-form" method="post" action="https://formspree.io/f/meakokob">
                 <div>
                     <label for="full_name">Full name</label>
                     <input class="inspectletIgnore" type="text" name="full_name" id="full_name" autocomplete="name" required>
@@ -73,14 +73,7 @@
                     <label for="form_message">How can I help?</label>
                     <textarea class="inspectletIgnore" name="form_message" id="form_message" rows="5" required></textarea>
                 </div>
-                <button type="submit">Test message</button>
-                <p id="preview-result" role="status">Demo form. To contact me, use the email link below.</p>
-                <script>
-                document.getElementById('email-form').addEventListener('submit', function (event) {
-                  event.preventDefault();
-                  document.getElementById('preview-result').textContent = 'Form validated. No message was sent.';
-                });
-                </script>
+                <button type="submit">Send message</button>
             </form><div class="contact-info"><p>I’d like to hear about your web projects, ideas and opportunities to learn.</p>
             <p><strong>Email</strong> <a href="mailto:81200@student.dorset-college.ie">81200@student.dorset-college.ie</a></p></div>
         </div>

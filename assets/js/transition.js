@@ -19,7 +19,7 @@
  const root=new URL('../../',document.currentScript.src);
  const routes=['index.html','portfolio/index.html','contact/index.html','store/index.html'].map(s=>new URL(s,root).href);
  const clips=['Home-Portfolio','Portfolio-Contact','Contact-Store'];
- const direct=dest=>index===0 && (dest===2||dest===3);
+ const direct=dest=>index===0 && (dest===2||dest===3) || index===1 && dest===3;
  const index=routes.indexOf(document.querySelector('#rm-links [aria-current]')?.href);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const portrait=document.querySelector('.portrait,.person,.reader');
@@ -141,7 +141,7 @@
    video.playsInline=true;
    video.defaultMuted=video.muted=true;
    video.preload='auto';
-   video.src=asset('video/'+ (direct(dest)?'h0'+dest:dest<index?'r'+index+dest:clips[index]) +'.mp4');
+   video.src=asset('video/'+ (direct(dest)?(index===1?'p13':'h0'+dest):dest<index?'r'+index+dest:clips[index]) +'.mp4');
    return video;
  }
  let prepared=index<3&&!reduced.matches&&!navigator.connection?.saveData?prepareClip():null;
@@ -237,7 +237,7 @@
    const end=index===0?[to[0],to[1],to[2]*1890/1920]:index===1?[to[0],to[1]+to[2]*.005,to[2]*1.01]:to;
    // Coordinates in the monochrome half of each return clip.
    const home=[649,150,840.83],portfolio=[414,84,759.5],contact=[394.4,103,751.3],store=[356,76,681.64];
-   const anchors={2:[home,contact],3:[home,store],10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
+   const anchors={2:[home,contact],3:[home,store],13:[portfolio,store],10:[portfolio,home],20:[contact,home],21:[contact,portfolio],
      30:[store,home],31:[store,[414,82,583.09]],32:[store,[394,103,751.3]]};
    function draw(){
     render();

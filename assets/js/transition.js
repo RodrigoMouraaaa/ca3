@@ -267,7 +267,9 @@
   const link=e.target.closest('a[href]');
   if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||link.target||link.hasAttribute('download'))return;
   if(link.href!==url){cancel?.();return}
-  if(reduced.matches||navigator.connection?.saveData||scrollY>60||!document.createElement('video').canPlayType('video/mp4'))return;
+  // The home CTA can be below the fold. Animate from the current portrait position.
+  const homeCTA=index===0 && link.matches('a.rm-link');
+  if(reduced.matches||navigator.connection?.saveData||(!homeCTA && scrollY>60)||!document.createElement('video').canPlayType('video/mp4'))return;
   e.preventDefault();if(!cancel)start();
  },{signal:events.signal});
 })();

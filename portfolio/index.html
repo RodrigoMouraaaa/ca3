@@ -227,7 +227,6 @@ body{--ground:#101010;--paper:#f7f7f4;background:var(--ground)}
 .choice.active,.choice.active small{color:var(--lime)}
 .choice.active{border-bottom-color:var(--lime)}
 .catalog a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-#visit{display:none;margin-top:16px}
 @media(prefers-reduced-motion:no-preference){
  .choice span,.choice b{transition:transform .32s ease}
  .choice.active span{transform:translateX(6px)}
@@ -235,7 +234,6 @@ body{--ground:#101010;--paper:#f7f7f4;background:var(--ground)}
  #art img{animation:swap .32s ease-out}
  @keyframes swap{from{opacity:.35;transform:scale(1.035)}}
 }
-@media(max-width:760px),(hover:none){#visit{display:inline-flex}}
 @media(max-width:760px){#art{height:auto;aspect-ratio:1.62}.choice{min-height:48px}.catalog{padding-top:0}}
 dialog{background:#191919;color:white;max-width:min(90vw,540px);border:1px solid #555;border-radius:15px;padding:24px}dialog button{background:var(--lime);padding:10px 24px;border:0;border-radius:25px}dialog::backdrop{background:#000c}
 .showcase{height:calc(100svh - 76px);min-height:0}
@@ -247,7 +245,6 @@ dialog{background:#191919;color:white;max-width:min(90vw,540px);border:1px solid
 #about{font-size:clamp(15px,1.48vw,25px)}.choice{min-height:clamp(40px,6.35svh,72px);font-size:clamp(15px,1.48vw,25px)}
 .summary{padding-top:clamp(10px,1.9svh,20px);min-height:calc(3.2em + 24px);font-size:clamp(14px,1.18vw,18px)}
 #summary{color:#d8d8d8;line-height:1.55;margin:0;padding-left:14px;border-left:2px solid var(--lime);text-wrap:wrap}
-#visit{margin-top:4px}
 @media(min-width:761px) and (max-height:680px){
  .showcase{height:calc(100svh - 64px)}
  .rm-nav{padding-block:10px}
@@ -267,7 +264,6 @@ dialog{background:#191919;color:white;max-width:min(90vw,540px);border:1px solid
  .choice b{line-height:1}
  .summary{padding-top:9px;min-height:119px;font-size:14px}
  #summary{min-height:4.5em;line-height:1.45}
- #visit{margin-top:0;font-size:14px}
  .catalog ol{margin-top:6px}
  .editorial:before{inset:0}
 }
@@ -287,7 +283,6 @@ dialog{background:#191919;color:white;max-width:min(90vw,540px);border:1px solid
  #about{font-size:13px}.choice{min-height:25px;font-size:13px}
  .summary{font-size:12px;min-height:0;padding-top:4px}
  #summary{min-height:0}
- #visit{min-height:32px}
 }
 @media(prefers-reduced-motion:no-preference){.editorial .monogram,.editorial .signature,.editorial .portrait{translate:none;margin:0}}
 </style>
@@ -304,7 +299,6 @@ main{--band:clamp(100px,13svh,148px)}
 #summary p:first-child{color:white;font-weight:700}
 @media(min-width:761px) and (hover:none){
  main{--band:154px}
- #visit{margin:0}
 }
 @media(max-width:760px){
  main{--band:clamp(198px,25svh,240px)}
@@ -313,7 +307,6 @@ main{--band:clamp(100px,13svh,148px)}
  .choice{min-height:clamp(32px,5svh,47px)}
  #summary{font-size:14px;line-height:1.4;text-align:left;width:100%}
  .summary{padding:12px var(--gutter) 0}
- #visit{margin:0;min-height:39px}
 }
 @media(max-width:760px) and (max-height:714px){
  .showcase{grid-template-rows:33% 67%}
@@ -332,7 +325,6 @@ main{--band:clamp(100px,13svh,148px)}
  main{--band:116px}
  #summary{font-size:13px;line-height:1.35;text-align:center}
  .summary{padding:3px var(--gutter)}
- #visit{min-height:31px}
  #art{top:26svh}
 }
 </style><style>
@@ -340,11 +332,10 @@ main{--band:clamp(100px,13svh,148px)}
 #summary{display:block;width:100%;text-align:left;color:var(--lime);font-size:clamp(13px,1.08vw,17px);line-height:1.45}
 #summary p,#summary p:first-child,#summary p+p{color:inherit;font-weight:400;margin:0;text-wrap:wrap}
 #summary p+p{margin-top:5px}
-#visit{align-self:center}
 @media(max-width:760px){#summary{font-size:14px;line-height:1.38}.summary{padding-top:14px}}
 @media(max-width:760px) and (max-height:675px){#summary{font-size:13px}}
 @media(max-height:500px) and (orientation:landscape){#summary{font-size:12px}#summary p+p{margin-top:2px}.summary{padding-top:7px}}
-</style><style>#about{text-align:left;width:100%;margin:0;padding:0 0 6px;font-weight:400;line-height:normal;color:#fff;letter-spacing:0;text-transform:none}@media(max-height:680px){#about{padding-bottom:3px}}</style><style>@media(min-width:1060px){#summary{font-size:17px;line-height:1.6}#about{}}@media(max-width:1059px) and (min-height:720px){#summary{font-size:15px;line-height:1.5}#about{}}</style><script defer src="../assets/js/navigation.js"></script><script defer src="../assets/js/projects.js"></script><link rel="stylesheet" href="../assets/css/footer.css"><link rel="stylesheet" href="../assets/css/transition.css"><script defer src="../assets/js/transition.js?v=3"></script><style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="../assets/js/portrait.js"></script></head>
+</style><style>#about{text-align:left;width:100%;margin:0;padding:0 0 6px;font-weight:400;line-height:normal;color:#fff;letter-spacing:0;text-transform:none}@media(max-height:680px){#about{padding-bottom:3px}}</style><style>@media(min-width:1060px){#summary{font-size:17px;line-height:1.6}#about{}}@media(max-width:1059px) and (min-height:720px){#summary{font-size:15px;line-height:1.5}#about{}}</style><script defer src="../assets/js/navigation.js"></script><script defer src="../assets/js/projects.js"></script><link rel="stylesheet" href="../assets/css/footer.css"><link rel="stylesheet" href="../assets/css/transition.css"><script defer src="../assets/js/transition.js?v=4"></script><style>.rm-nav .rm-home img{width:218px;height:auto;margin-bottom:-6px}@media(max-width:640px){.rm-nav .rm-home img{width:clamp(161.32px,49.05vw,200.56px);margin-bottom:clamp(-5.52px,-1.35vw,-4.44px)}}</style><script src="../assets/js/portrait.js"></script></head>
 
 <body class="light">
 <a class="rm-skip" href="#content">Skip to content</a>
@@ -371,7 +362,7 @@ main{--band:clamp(100px,13svh,148px)}
  <div class="catalog">
 <a id="art" href="fashion/index.html" aria-label="View Fashion"><img alt="" style="animation:none" src="../assets/img/fashion-cover.webp"></a>
 <ol><li><a class="choice" href="fashion/index.html" data-pic="../assets/img/fashion-cover.webp" data-description="A fashion shop with a video backdrop and four clothing and accessory collections."><small>01</small><span>Fashion</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li><li><a class="choice" href="smoothies/index.html" data-pic="../assets/img/smoothies-cover.webp" data-description="A colourful menu that introduces four fruit smoothies and their ingredients."><small>02</small><span>Smooth Smoothies</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li><li><a class="choice" href="crypto-wallet/index.html" data-pic="../assets/img/crypto-cover.webp" data-description="A landing page for a digital wallet that lets users send and exchange crypto."><small>03</small><span>Crypto Wallet</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li><li><a class="choice" href="project-hero/index-1.html" data-pic="../assets/img/hero-block-cover.webp" data-description="Five opening sections exploring different ways to combine images, headlines and links."><small>04</small><span>Hero Block Gallery</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li><li><a class="choice" href="project-multi-column/index.html" data-pic="../assets/img/multi-column-cover.webp" data-description="A collection of layouts that adapt product cards, text and figures to different screens."><small>05</small><span>Multi-column Layouts</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li><li><a class="choice" href="../store/index.html" data-pic="../assets/img/book-store-cover.webp" data-description="A selection of four web design and development books with links to Amazon Ireland."><small>06</small><span>Amazon Book Store</span><b aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4M5 4H20V19"/></svg></b></a></li></ol></div></section>
-<div class="summary"><h2 id="about">About the project</h2><div role="status" aria-atomic="true" id="summary"><p>For this fashion landing page, I wanted the opening video to set the mood without making the headline hard to read. Further down, I used a simpler layout so visitors can browse hats, scarves, T-shirts and footwear, then check details such as delivery and returns.</p></div><a class="rm-link" id="visit" href="fashion/index.html">View project</a></div></main>
+<div class="summary"><h2 id="about">About the project</h2><div role="status" aria-atomic="true" id="summary"><p>For this fashion landing page, I wanted the opening video to set the mood without making the headline hard to read. Further down, I used a simpler layout so visitors can browse hats, scarves, T-shirts and footwear, then check details such as delivery and returns.</p></div></div></main>
 <div class="horizon" aria-hidden="true"></div>
 <footer class="rm-foot"><div class="drift cloud-loop" aria-hidden="true"><div class="cloud-track"></div></div>
   <div class="rm-base">
@@ -387,7 +378,7 @@ main{--band:clamp(100px,13svh,148px)}
   </div>
 </footer>
 <script>
-const items=[...document.querySelectorAll('.choice')],art=document.querySelector('#art'),visit=document.querySelector('#visit');
+const items=[...document.querySelectorAll('.choice')],art=document.querySelector('#art');
 const notes=[
   "For this fashion landing page, I wanted the opening video to set the mood without making the headline hard to read. Further down, I used a simpler layout so visitors can browse hats, scarves, T-shirts and footwear, then check details such as delivery and returns.",
   "I gave each smoothie its own colour, from the pink of Watermelon Wonder to the deep purple of Blueberry Surprise. Pairing each fruit image with a short description gave me a way to make four flavours feel distinct while keeping the menu easy to scan.",
@@ -405,8 +396,8 @@ function pick(el){
    const img=new Image();img.alt='';img.src=el.dataset.pic;
    art.replaceChildren(img);
  }
- art.href=visit.href=el.getAttribute('href');
- for(const a of [art,visit])a.setAttribute('aria-label','View '+title)
+ art.href=el.getAttribute('href');
+ art.setAttribute('aria-label','View '+title)
 }
 items.forEach(el=>{
  el.onpointerenter=e=>{if(e.pointerType==='mouse')pick(el)};
@@ -418,7 +409,7 @@ pick(items[0]);
 const summary=document.querySelector('#summary');
 function adjustBand(){if(!summary.isConnected)return;
  const band=summary.parentElement;
- const cta=document.querySelector('#visit');
+
  const sample=summary.cloneNode(true);
  sample.style.cssText='position:fixed;left:-5000px;top:0;visibility:hidden;width:'+summary.offsetWidth+'px';
  band.append(sample);
@@ -428,7 +419,7 @@ function adjustBand(){if(!summary.isConnected)return;
   tallest=Math.max(tallest,sample.offsetHeight)
  }
  sample.remove();
- const required=document.querySelector("#about").offsetHeight+tallest+cta.offsetHeight+(innerWidth<=760?17:31);
+ const required=document.querySelector("#about").offsetHeight+tallest+(innerWidth<=760?17:31);
  document.querySelector('main').style.setProperty('--band',required+'px');
 }
 document.fonts.ready.then(adjustBand);

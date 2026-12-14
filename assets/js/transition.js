@@ -1,4 +1,21 @@
 (() => {
+ function watchImages(container,base){
+   for(const img of container.querySelectorAll('img[src]')){
+     const source=img.getAttribute('src');
+     const expected=new URL(source,base);
+     if(expected.searchParams.has('retry'))continue;
+     const retry=()=>{
+       if(img.getAttribute('src')===source && !img.naturalWidth){
+         img.removeEventListener('error',retry);
+         expected.searchParams.set('retry','1');
+         img.src=expected.href;
+       }
+     };
+     img.addEventListener('error',retry,{once:true});
+     if(img.complete && !img.naturalWidth)retry();
+   }
+ }
+ if(!window.rmSpa)watchImages(document,document.baseURI);
  const root=new URL('../../',document.currentScript.src);
  const routes=['index.html','portfolio/index.html','contact/index.html','store/index.html'].map(s=>new URL(s,root).href);
  const clips=['Home-Portfolio','Portfolio-Contact','Contact-Store'];
@@ -70,14 +87,16 @@
  async function commit(target){
    const doc=target.contentDocument;
    if(!doc||!doc.body||!doc.querySelector('#rm-links'))return false;
+   // Resolve image requests in the destination directory from the first paint.
+   history.pushState({rm:1},'',url);window.rmPath=location.pathname+location.search;
    const next=document.importNode(doc.body,true);
+   watchImages(next,doc.baseURI);
    const head=document.importNode(doc.head,true);
    const scripts=[...head.querySelectorAll('script'),...next.querySelectorAll('script')];
    scripts.forEach(el=>el.remove());
    for(const el of next.querySelectorAll('.portrait,.person,.reader,.signature,.sign,.caption,.headline,.visual h1,.hero .container')){
     for(const prop of ['opacity','transition','visibility'])el.style.removeProperty(prop);
    }
-   history.pushState({rm:1},'',url);window.rmPath=location.pathname+location.search;
    events.abort();
    // Keep the live destination above the page while its styles and images settle.
    const pending=[...head.querySelectorAll('link[rel="stylesheet"]')].map(loadedResource);
